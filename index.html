@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jorge Prado Novillo — Ingeniería Informática · Backend, Datos &amp; Producto Web</title>
+  <meta name="description" content="Portfolio profesional de Jorge Prado Novillo, estudiante de 4.º curso de Ingeniería Informática en la ESI (UCLM). Backend, bases de datos, arquitectura de software, gestión de proyectos y desarrollo web.">
+  <meta name="author" content="Jorge Prado Novillo">
+  <meta name="theme-color" content="#0A0A0C">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Jorge Prado Novillo — Portfolio de Ingeniería Informática">
+  <meta property="og:description" content="Backend, bases de datos, gestión técnica en GitHub y aplicaciones web orientadas a integridad y producción.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/jorge.jpg">
+
+  <!-- Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0C'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%23DC2626' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23F4F4F5'%3EJP%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Live feedback toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+    <span id="toast-message">Copiado al portapapeles</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Inicio — Jorge Prado Novillo">
+        <span class="brand-mark" aria-hidden="true">JPN</span>
+        <span class="brand-meta">
+          <span class="brand-name">Jorge Prado</span>
+          <span class="brand-role mono">ESI-UCLM // TI</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#ecommerce-case" class="nav-link">E-Commerce</a>
+        <a href="#metodologia" class="nav-link">Cómo trabajo</a>
+        <a href="#trayectoria" class="nav-link">Trayectoria</a>
+        <a href="#stack" class="nav-link">Stack</a>
+        <a href="#retos" class="nav-link">Retos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="cmd-palette-btn" class="icon-btn cmd-trigger" aria-label="Abrir paleta de comandos rápida" title="Paleta de comandos (Ctrl+K)">
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <kbd class="kbd-hint mono" id="cmd-kbd">Ctrl K</kbd>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar a tema claro" title="Alternar tema oscuro / claro">
+          <svg class="icon-sm icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-sm icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="theme-label mono" id="theme-label">DARK</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#sobre-mi" class="mobile-link">Sobre mí</a>
+        <a href="#proyectos" class="mobile-link">Proyectos</a>
+        <a href="#ecommerce-case" class="mobile-link">Caso E-Commerce</a>
+        <a href="#metodologia" class="mobile-link">Cómo trabajo</a>
+        <a href="#trayectoria" class="mobile-link">Trayectoria y Hackathons</a>
+        <a href="#stack" class="mobile-link">Stack y Fundamentos</a>
+        <a href="#retos" class="mobile-link">Mini-retos</a>
+        <a href="#contacto" class="mobile-link">Contacto</a>
+      </div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-section" data-blueprint-tag="SEC_00 // HERO_GRID 2-COL">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono">4.º Ing. Informática (ESI-UCLM) · Próxima Beca Colaboración TIC</span>
+          </div>
+
+          <h1 class="hero-title">
+            Backend sólido, datos íntegros y producto web pensado para producción.
+          </h1>
+
+          <p class="hero-subtitle">
+            Soy <strong>Jorge Prado Novillo</strong>, estudiante de último curso en la Escuela Superior de Informática de Ciudad Real (intensificación en Tecnologías de la Información). Me centro en arquitectura de servidor, modelado relacional, revisión de código y coordinación técnica de equipos.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#proyectos" class="btn btn-primary">
+              <span>Ver proyectos</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="./assets/CV_Jorge_Prado_Novillo.pdf" download="CV_Jorge_Prado_Novillo.pdf" class="btn btn-secondary">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" />
+              </svg>
+              <span>Descargar CV</span>
+            </a>
+            <a href="https://github.com/jorgeeprado" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-links mono">
+            <button type="button" class="copy-chip" data-copy="Jorge.Prado@alu.uclm.es" title="Copiar correo universitario">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Jorge.Prado@alu.uclm.es</span>
+            </button>
+            <button type="button" class="copy-chip" data-copy="jpnovillo10@gmail.com" title="Copiar correo personal">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>jpnovillo10@gmail.com</span>
+            </button>
+            <a href="https://www.linkedin.com/in/jorge-prado-073541384" target="_blank" rel="noopener noreferrer" class="copy-chip">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-portrait-wrap" aria-label="Ficha de autor">
+          <div class="portrait-card">
+            <div class="portrait-topbar mono">
+              <span>SPEC // 01</span>
+              <span class="portrait-loc-time">VALDEPEÑAS · CR · <time id="madrid-time" datetime="">--:-- CET</time></span>
+            </div>
+            <div class="portrait-frame">
+              <img src="./assets/jorge.jpg" alt="Retrato de Jorge Prado Novillo" class="portrait-img" width="480" height="600">
+              <span class="corner-mark tl" aria-hidden="true"></span>
+              <span class="corner-mark tr" aria-hidden="true"></span>
+              <span class="corner-mark bl" aria-hidden="true"></span>
+              <span class="corner-mark br" aria-hidden="true"></span>
+            </div>
+            <div class="portrait-footer">
+              <div class="portrait-meta-row">
+                <span class="mono muted-label">PERFIL</span>
+                <span class="mono">Backend · BD · PM</span>
+              </div>
+              <div class="portrait-meta-row">
+                <span class="mono muted-label">CENTRO</span>
+                <span class="mono">ESI - UCLM (4.º TI)</span>
+              </div>
+              <div class="portrait-meta-row">
+                <span class="mono muted-label">ESTADO</span>
+                <span class="mono accent-text">Disponible proyectos / Beca TIC</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Telemetry Bar (Propuesta 2: Real GitHub & Engineering Metrics) -->
+      <div class="container telemetry-wrap">
+        <div class="telemetry-grid" aria-label="Métricas verificadas de ingeniería">
+          <div class="telemetry-item">
+            <span class="telemetry-value mono"><span class="count-num" data-target="62" data-format="int">62</span> commits · <span class="count-num" data-target="24" data-format="int">24</span> PRs</span>
+            <span class="telemetry-label">Commits propios y merges supervisados en <code>2026-ISO2-3B2.02</code></span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value mono">+<span class="count-num" data-target="18800" data-format="thousands">18.800</span> líneas</span>
+            <span class="telemetry-label">Código Python, API REST, tests y PWA en VintedRadar</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value mono"><span class="count-num" data-target="11" data-format="int">11</span> módulos Maven</span>
+            <span class="telemetry-label">Arquitectura Cliente-Servidor desacoplada por interfaces</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value mono"><span class="count-num" data-target="3" data-format="int">3</span> hackathons ESI</span>
+            <span class="telemetry-label">NTT Data (SHINE) · CoLab COLOURS (CERCA) · Santa Tecla</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Technical Marquee -->
+      <div class="marquee-band" aria-label="Tecnologías y prácticas clave">
+        <div class="marquee-viewport">
+          <div class="marquee-track mono">
+            <span>JAVA 17/21</span>
+            <span>SPRING BOOT 4</span>
+            <span>PYTHON 3.12</span>
+            <span>FASTAPI</span>
+            <span>POSTGRESQL · SELECT FOR UPDATE</span>
+            <span>STRAPI 5</span>
+            <span>ANGULAR 22 SSR</span>
+            <span>NEXT.JS 16</span>
+            <span>DOCKER</span>
+            <span>PUD &amp; CODE REVIEW</span>
+            <span>SQLITE WAL</span>
+            <span>ANDROID CAMERAX</span>
+          </div>
+          <div class="marquee-track mono" aria-hidden="true">
+            <span>JAVA 17/21</span>
+            <span>SPRING BOOT 4</span>
+            <span>PYTHON 3.12</span>
+            <span>FASTAPI</span>
+            <span>POSTGRESQL · SELECT FOR UPDATE</span>
+            <span>STRAPI 5</span>
+            <span>ANGULAR 22 SSR</span>
+            <span>NEXT.JS 16</span>
+            <span>DOCKER</span>
+            <span>PUD &amp; CODE REVIEW</span>
+            <span>SQLITE WAL</span>
+            <span>ANDROID CAMERAX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mi -->
+    <section id="sobre-mi" class="section" data-blueprint-tag="SEC_01 // PROFILE + 4-PILLARS">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">01 // PERFIL PERSONAL Y TÉCNICO</span>
+          <h2 class="section-title">Ingeniería con orden, contexto de negocio y trabajo real en equipo.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative card-surface reveal">
+            <p>
+              Tengo 21 años, soy de <strong>Valdepeñas (Ciudad Real)</strong> y curso <strong>4.º de Ingeniería Informática</strong> en la Escuela Superior de Informática (UCLM) con intensificación en Tecnologías de la Información. Próximamente me incorporaré a una <strong>Beca de Colaboración TIC en la UCLM</strong>, un paso que afronto con ilusión y rigor para seguir creciendo en entornos reales.
+            </p>
+            <p>
+              Donde más disfruto es diseñando el núcleo de los sistemas: <strong>arquitectura Backend, modelado relacional, integridad transaccional y APIs limpias</strong>. Al mismo tiempo, me implico de lleno en el <strong>Frontend</strong> cuando hace falta cerrar un producto completo y utilizable de extremo a extremo.
+            </p>
+            <p>
+              En proyectos en equipo suelo asumir coordinación técnica y <strong>Code Reviews en GitHub</strong> (como Project Manager en ISO II o protegiendo endpoints y concurrencia en el e-commerce del Club Balonmano Pozuelo). Me considero cercano, humilde y proactivo: me gusta escuchar, proponer soluciones prácticas y mantener el foco cuando el calendario aprieta.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card card-surface reveal">
+              <div class="pillar-head">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <h3>Backend y Datos</h3>
+              </div>
+              <p>Transacciones SQL, bloqueo pesimista contra condiciones de carrera, diseño DAO/MVC, caché, autenticación 2FA/JWT y contratos desacoplados.</p>
+            </article>
+
+            <article class="pillar-card card-surface reveal">
+              <div class="pillar-head">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="18" cy="18" r="3" />
+                  <circle cx="6" cy="6" r="3" />
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                  <line x1="6" x2="6" y1="9" y2="21" />
+                </svg>
+                <h3>PM y Code Review</h3>
+              </div>
+              <p>Planificación PUD, definición de ADRs, control de releases en Maven/GitHub y revisión de Pull Requests cuidando arquitectura y calidad.</p>
+            </article>
+
+            <article class="pillar-card card-surface reveal">
+              <div class="pillar-head">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                <h3>Disciplina y Deporte</h3>
+              </div>
+              <p>Entrenamiento de fuerza, running, fútbol y pádel. La constancia de entrenar cada semana es exactamente la misma que aplico al depurar código.</p>
+            </article>
+
+            <article class="pillar-card card-surface reveal">
+              <div class="pillar-head">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                </svg>
+                <h3>Trato Humano y Logística</h3>
+              </div>
+              <p>Mi etapa en Leroy Merlin Valdepeñas (verano 2025) reforzó mi capacidad para tratar con clientes, controlar stock físico y responder bajo presión.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Principales -->
+    <section id="proyectos" class="section section-alt" data-blueprint-tag="SEC_02 // DYNAMIC FILTER + MODAL">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker mono">02 // PROYECTOS SELECCIONADOS</span>
+            <h2 class="section-title">Sistemas construidos de punta a punta.</h2>
+            <p class="section-lead">Cada tarjeta incluye su arquitectura, mi aportación concreta y el stack real extraído de código, manifiestos y commits.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (7)</button>
+            <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; BD</button>
+            <button type="button" class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">Web &amp; E-Commerce</button>
+            <button type="button" class="filter-btn" data-filter="pm" role="tab" aria-selected="false">Arquitectura / PM</button>
+            <button type="button" class="filter-btn" data-filter="ui" role="tab" aria-selected="false">Móvil &amp; UI</button>
+          </div>
+        </div>
+
+        <div id="featured-projects-grid" class="projects-grid">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+
+        <!-- Proyectos secundarios / Laboratorio -->
+        <div class="secondary-block">
+          <div class="secondary-header">
+            <div>
+              <span class="section-kicker mono">02B // ARCHIVO DE LABORATORIO, FUNDAMENTOS Y HACKATHONS</span>
+              <h3 class="secondary-title">Otros proyectos técnicos y prototipos desarrollados</h3>
+            </div>
+            <span class="mono muted-label">ISO I · EDA · ECo · CoLab COLOURS</span>
+          </div>
+
+          <div id="secondary-projects-grid" class="secondary-grid">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Propuesta 1: Caso de estudio Comercio Electronico -->
+    <section id="ecommerce-case" class="section" data-blueprint-tag="SEC_03 // LIVE_SIM + TABS">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">03 // CASO DE ESTUDIO · COMERCIO ELECTRÓNICO</span>
+          <h2 class="section-title">Integrity by Design: concurrencia, pagos y control en e-commerce.</h2>
+          <p class="section-lead">Tres problemas reales de comercio electrónico y sistemas transaccionales resueltos en mis proyectos recientes.</p>
+        </div>
+
+        <div class="case-shell card-surface reveal">
+          <div class="case-tabs" role="tablist" aria-label="Casos de estudio e-commerce">
+            <button type="button" class="case-tab active" data-case="pozuelo" role="tab" aria-selected="true">
+              <span class="mono tab-num">01</span>
+              <span>BM Pozuelo · Aforo y Seguridad API</span>
+            </button>
+            <button type="button" class="case-tab" data-case="tysweb" role="tab" aria-selected="false">
+              <span class="mono tab-num">02</span>
+              <span>TySWeb2627 · Stripe Antifraude y 2FA</span>
+            </button>
+            <button type="button" class="case-tab" data-case="vinted" role="tab" aria-selected="false">
+              <span class="mono tab-num">03</span>
+              <span>VintedRadar · Motor de Precios y Web PWA</span>
+            </button>
+          </div>
+
+          <div id="case-content" class="case-content">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Propuesta 3: Como trabajo -->
+    <section id="metodologia" class="section section-alt" data-blueprint-tag="SEC_04 // WORKFLOW + PR_DIFF">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">04 // INGENIERÍA EN EQUIPO</span>
+          <h2 class="section-title">Cómo trabajo: arquitectura, gestión de proyectos y Code Review.</h2>
+          <p class="section-lead">Más allá de escribir código, me responsabilizo de que el equipo integre sin bloqueos y con criterios claros de calidad.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-tabs" role="tablist" aria-label="Pilares de forma de trabajo">
+            <button type="button" class="workflow-tab active" data-workflow="pud" role="tab" aria-selected="true">
+              <span class="mono workflow-tag">PUD · SDD</span>
+              <strong>Gobernanza y Planificación</strong>
+              <span>Guardarraíles técnicos, ADRs y entregas SemVer</span>
+            </button>
+            <button type="button" class="workflow-tab" data-workflow="review" role="tab" aria-selected="false">
+              <span class="mono workflow-tag">PR · RNF-09</span>
+              <strong>Code Review y Desacoplamiento</strong>
+              <span>Contratos comunes, Mockito y revisión de PRs</span>
+            </button>
+            <button type="button" class="workflow-tab" data-workflow="moscow" role="tab" aria-selected="false">
+              <span class="mono workflow-tag">MoSCoW</span>
+              <strong>Priorización bajo Presión</strong>
+              <span>Recortar alcance sin romper el flujo crítico</span>
+            </button>
+          </div>
+
+          <div id="workflow-panel" class="workflow-panel card-surface reveal">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria, Formacion y Hackathons -->
+    <section id="trayectoria" class="section" data-blueprint-tag="SEC_05 // TIMELINE + HACKATHONS">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">05 // TRAYECTORIA, FORMACIÓN Y HACKATHONS</span>
+          <h2 class="section-title">Base académica sólida y competición real en la ESI.</h2>
+        </div>
+
+        <div class="timeline-and-hackathons">
+          <div class="timeline-col">
+            <h3 class="subsection-heading mono">FORMACIÓN Y EXPERIENCIA</h3>
+            <ol class="timeline-list">
+              <li class="timeline-item card-surface reveal">
+                <div class="timeline-meta mono">
+                  <span>PRÓXIMA INCORPORACIÓN</span>
+                  <span class="status-badge badge-active">Beca TIC</span>
+                </div>
+                <h4>Beca de Colaboración TIC — UCLM</h4>
+                <p class="timeline-org">Universidad de Castilla-La Mancha · Área Informática / TIC</p>
+                <p>Incorporación próxima en soporte, desarrollo y tareas técnicas vinculadas al entorno universitario de Tecnologías de la Información.</p>
+              </li>
+
+              <li class="timeline-item card-surface reveal">
+                <div class="timeline-meta mono">
+                  <span>2022 — ACTUALIDAD (4.º CURSO)</span>
+                  <span class="status-badge badge-progress">En curso</span>
+                </div>
+                <h4>Grado en Ingeniería Informática — Intensificación TI</h4>
+                <p class="timeline-org">Escuela Superior de Informática (ESI - UCLM), Ciudad Real</p>
+                <p>Formación integral en Bases de Datos, Estructuras de Datos, Arquitectura/Organización/Tecnología/Estructura de Computadores, Ingeniería del Software, Comercio Electrónico, Multimedia y Seguridad Informática.</p>
+              </li>
+
+              <li class="timeline-item card-surface reveal">
+                <div class="timeline-meta mono">
+                  <span>JULIO — SEPTIEMBRE 2025</span>
+                  <span class="status-badge badge-done">Completado</span>
+                </div>
+                <h4>Operario Logístico y Vendedor Especialista</h4>
+                <p class="timeline-org">Leroy Merlin · Valdepeñas, Ciudad Real</p>
+                <p>Asesoramiento técnico al cliente, gestión de pedidos en sistemas internos, recepción mecanizada y control físico de stock e inventario.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="hackathons-col">
+            <h3 class="subsection-heading mono">HACKATHONS Y RETOS PRESENCIALES</h3>
+            <div class="hackathon-stack">
+              <!-- CERCA con icono oficial -->
+              <article class="hackathon-card card-surface reveal">
+                <div class="hackathon-head">
+                  <div class="hackathon-logo-box" aria-hidden="true">
+                    <img src="./assets/cerca-logo.jpg" alt="Icono oficial del proyecto CERCA" class="cerca-logo-img">
+                  </div>
+                  <div>
+                    <div class="hackathon-badges mono">
+                      <span>COLAB HACKATHON COLOURS</span>
+                      <span class="status-badge badge-done">Prototipo validado</span>
+                    </div>
+                    <h4>CERCA — Middleware Asistencial Rural (SESCAM)</h4>
+                  </div>
+                </div>
+                <p>
+                  Middleware vía API diseñado junto a mis compañeros sobre <em>Mambrino XXI</em>, <em>Turriano</em> y <em>Mi Salud Digital</em>. Cruza el <strong>Índice de Dispersión Poblacional (IDP)</strong> con horarios reales de autobuses rurales para agrupar citas y analíticas en una sola mañana, incorporando «Modo Familiar Validador» (RGPD) y prototipo web multi-rol.
+                </p>
+                <div class="tech-tags mono">
+                  <span>Middleware API</span>
+                  <span>HTML5 / Tailwind</span>
+                  <span>JavaScript</span>
+                  <span>Modelo IDP</span>
+                </div>
+              </article>
+
+              <!-- NTT DATA SHINE -->
+              <article class="hackathon-card card-surface reveal">
+                <div class="hackathon-head">
+                  <div class="hackathon-icon-box" aria-hidden="true">
+                    <svg class="icon-md accent-icon" viewBox="0 0 24 24">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="hackathon-badges mono">
+                      <span>NTT DATA DIGITAL BUILDERS 2026</span>
+                      <span class="status-badge badge-done">Equipo Negro</span>
+                    </div>
+                    <h4>SHINE — Plataforma Omnicanal Click &amp; Reserve</h4>
+                  </div>
+                </div>
+                <p>
+                  Diseño de producto, planificación y arquitectura técnica bajo restricciones reales: recorte de 1.920 h de backlog a 14 historias en 7 semanas (1.202 h efectivas) ante la salida simulada de un backend y el retraso de la API de stock. Propuesta hexagonal con Spring Boot, Next.js, PostgreSQL, Redis, Kafka, FastAPI y QR HMAC-SHA256; defendí valor de negocio, mitigación de riesgos y evolución.
+                </p>
+                <div class="tech-tags mono">
+                  <span>Arquitectura Hexagonal</span>
+                  <span>MoSCoW</span>
+                  <span>Gestión de Riesgos</span>
+                  <span>HMAC-SHA256</span>
+                </div>
+              </article>
+
+              <!-- Santa Tecla Ciberseguridad -->
+              <article class="hackathon-card card-surface reveal">
+                <div class="hackathon-head">
+                  <div class="hackathon-icon-box" aria-hidden="true">
+                    <svg class="icon-md accent-icon" viewBox="0 0 24 24">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="hackathon-badges mono">
+                      <span>ESI · SANTA TECLA</span>
+                      <span class="status-badge badge-done">Presencial</span>
+                    </div>
+                    <h4>Hackathon de Ciberseguridad — Retos Físicos y Sistemas</h4>
+                  </div>
+                </div>
+                <p>
+                  Competición presencial multidisciplinar con pruebas prácticas variadas en seguridad ofensiva y defensiva: retos de análisis y corrupción controlada de sistemas/servicios junto a <strong>retos físicos sobre dispositivos reales, incluyendo la vulneración de un dron</strong>.
+                </p>
+                <div class="tech-tags mono">
+                  <span>Seguridad Física</span>
+                  <span>Vulneración Dron</span>
+                  <span>Explotación</span>
+                  <span>Hardening</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack y Fundamentos -->
+    <section id="stack" class="section section-alt" data-blueprint-tag="SEC_06 // STACK_MATRIX + TABS">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">06 // CAPACIDADES TÉCNICAS VERIFICADAS</span>
+          <h2 class="section-title">Stack de desarrollo y fundamentos de ingeniería.</h2>
+        </div>
+
+        <div class="stack-split">
+          <div class="stack-panel card-surface reveal">
+            <h3 class="stack-panel-title">
+              <svg class="icon-sm accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>Desarrollo, Datos &amp; Despliegue</span>
+            </h3>
+
+            <div class="stack-groups">
+              <div class="stack-group">
+                <span class="stack-cat mono">BACKEND &amp; LENGUAJES</span>
+                <div class="tech-tags mono">
+                  <span>Java 17 / 21</span>
+                  <span>Spring Boot 4</span>
+                  <span>Python 3.12</span>
+                  <span>FastAPI</span>
+                  <span>TypeScript</span>
+                  <span>Node.js / Strapi 5</span>
+                  <span>C# / .NET 8</span>
+                  <span>C++ (Arduino)</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <span class="stack-cat mono">BASES DE DATOS &amp; PERSISTENCIA</span>
+                <div class="tech-tags mono">
+                  <span>PostgreSQL (Supabase)</span>
+                  <span>MySQL</span>
+                  <span>SQLite (WAL)</span>
+                  <span>Spring Data JPA</span>
+                  <span>SQLAlchemy / Alembic</span>
+                  <span>JDBC / DBBroker</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <span class="stack-cat mono">FRONTEND, MÓVIL &amp; UI</span>
+                <div class="tech-tags mono">
+                  <span>Angular 18 / 22 (SSR)</span>
+                  <span>Next.js 16 / React 19</span>
+                  <span>HTML5 / CSS3 / Tailwind</span>
+                  <span>PWA / SPA</span>
+                  <span>Android SDK (CameraX · ZXing · ML Kit)</span>
+                  <span>WPF (XAML) / WinForms</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <span class="stack-cat mono">TESTING, SEGURIDAD &amp; OPS</span>
+                <div class="tech-tags mono">
+                  <span>JUnit 5 / Mockito 5</span>
+                  <span>pytest / Ruff / mypy</span>
+                  <span>JWT / 2FA TOTP</span>
+                  <span>Stripe API</span>
+                  <span>Docker / Render / Git</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-panel card-surface reveal">
+            <h3 class="stack-panel-title">
+              <svg class="icon-sm accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2" />
+              </svg>
+              <span>Fundamentos de Ingeniería &amp; Gestión</span>
+            </h3>
+
+            <ul class="foundations-list">
+              <li>
+                <strong>Bases de Datos e Integridad ACID</strong>
+                <span>Diseño Entidad-Relación, normalización, transacciones concurrentes, índices y control de bloqueos.</span>
+              </li>
+              <li>
+                <strong>Ingeniería del Software &amp; PM (ISO I / II)</strong>
+                <span>Proceso Unificado de Desarrollo (PUD), arquitectura cliente-servidor, contratos por interfaces y Code Reviews.</span>
+              </li>
+              <li>
+                <strong>Estructuras de Datos y Algoritmos (EDA)</strong>
+                <span>Árboles balanceados avanzados (B3R), grafos, backtracking, análisis asintótico y optimización.</span>
+              </li>
+              <li>
+                <strong>Arquitectura y Tecnología de Computadores</strong>
+                <span>RISC-V, segmentación, caché, programación a bajo nivel y sistemas embebidos en microcontroladores.</span>
+              </li>
+              <li>
+                <strong>Comercio Electrónico, Multimedia &amp; Seguridad Web</strong>
+                <span>Flujos de pago y stock sin sobreventas, captura/procesamiento óptico en móvil y prevención de vulnerabilidades.</span>
+              </li>
+              <li>
+                <strong>Idiomas y Competencias Transversales</strong>
+                <span>Español nativo · Inglés B1 Cambridge (nivel cercano a B2) · Comunicación clara y orientación a equipo.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elemento diferenciador: Mini-terminal y 3 micro-retos opcionales -->
+    <section id="retos" class="section" data-blueprint-tag="SEC_07 // CHALLENGES + TTY">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker mono">07 // INTERACTIVO OPCIONAL</span>
+            <h2 class="section-title">Mini-Terminal &amp; 3 Micro-Retos de Ingeniería.</h2>
+            <p class="section-lead">Opcional y sin barreras: supera los 3 retos rápidos (o pulsa desbloquear todo) para descubrir mi lado más personal fuera del código.</p>
+          </div>
+
+          <div class="challenge-controls">
+            <span class="mono progress-pill" id="challenge-progress">0 / 3 desbloqueados</span>
+            <button type="button" id="unlock-all-btn" class="btn btn-secondary btn-sm">Desbloquear todo</button>
+          </div>
+        </div>
+
+        <div class="challenges-layout">
+          <div class="challenges-list" id="challenges-list">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+
+          <div class="terminal-window" aria-label="Consola interactiva de perfil">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono terminal-title">jorge@esi-uclm: ~/portfolio</span>
+            </div>
+
+            <div id="terminal-output" class="terminal-output mono" aria-live="polite">
+              <div class="term-line term-muted"># Bienvenido a la terminal interactiva de Jorge Prado.</div>
+              <div class="term-line term-muted"># Prueba un botón rápido, usa Tab para autocompletar o escribe 'help'.</div>
+            </div>
+
+            <div class="terminal-quick-cmds mono" aria-label="Comandos rápidos de terminal">
+              <button type="button" class="quick-cmd-btn" data-cmd="help">help</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="neofetch">neofetch</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="ping valdepenas">ping valdepenas</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="ls">ls</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="cat sport">cat sport</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="blueprint">blueprint</button>
+              <button type="button" class="quick-cmd-btn" data-cmd="unlock-all">unlock-all</button>
+            </div>
+
+            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+              <label for="terminal-input" class="mono term-prompt">jorge@uclm:~$</label>
+              <input id="terminal-input" type="text" class="terminal-input mono" placeholder="help, neofetch, open vinted, ping valdepenas..." aria-label="Comando de terminal">
+              <button type="submit" class="btn btn-primary btn-xs mono">RUN</button>
+            </form>
+
+            <div class="unlocked-cards" id="unlocked-cards">
+              <!-- Tarjetas personales desbloqueables -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section section-alt" data-blueprint-tag="SEC_08 // CONTACT_ENDPOINTS">
+      <div class="container">
+        <div class="contact-card card-surface reveal">
+          <div class="contact-copy">
+            <span class="section-kicker mono">08 // CONTACTO DIRECTO</span>
+            <h2 class="section-title">¿Hablamos sobre un proyecto, prácticas o desarrollo?</h2>
+            <p>
+              Si necesitas un perfil de Backend, Bases de Datos o coordinación técnica con ganas de aportar desde el primer día, escríbeme directamente por correo o revisa mi actividad en GitHub.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:Jorge.Prado@alu.uclm.es" class="btn btn-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Escribir al correo UCLM</span>
+              </a>
+              <a href="./assets/CV_Jorge_Prado_Novillo.pdf" download="CV_Jorge_Prado_Novillo.pdf" class="btn btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" />
+                </svg>
+                <span>Descargar CV (PDF)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-channels mono">
+            <div class="channel-row">
+              <span class="channel-label">CORREO UNIVERSITARIO</span>
+              <div class="channel-val">
+                <a href="mailto:Jorge.Prado@alu.uclm.es">Jorge.Prado@alu.uclm.es</a>
+                <button type="button" class="mini-copy" data-copy="Jorge.Prado@alu.uclm.es" aria-label="Copiar correo universitario">Copiar</button>
+              </div>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">CORREO PERSONAL</span>
+              <div class="channel-val">
+                <a href="mailto:jpnovillo10@gmail.com">jpnovillo10@gmail.com</a>
+                <button type="button" class="mini-copy" data-copy="jpnovillo10@gmail.com" aria-label="Copiar correo personal">Copiar</button>
+              </div>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">GITHUB</span>
+              <div class="channel-val">
+                <a href="https://github.com/jorgeeprado" target="_blank" rel="noopener noreferrer">github.com/jorgeeprado</a>
+              </div>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">LINKEDIN</span>
+              <div class="channel-val">
+                <a href="https://www.linkedin.com/in/jorge-prado-073541384" target="_blank" rel="noopener noreferrer">linkedin.com/in/jorge-prado-073541384</a>
+              </div>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">UBICACIÓN</span>
+              <div class="channel-val">
+                <span>Valdepeñas / Ciudad Real, España</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Engineered by Jorge Prado Novillo</strong>
+        <span class="mono">Developed by Jorge Prado Novillo · ESI-UCLM · Comercio Electrónico</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="#top">Arriba</a>
+        <a href="https://github.com/jorgeeprado" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:Jorge.Prado@alu.uclm.es">Email</a>
+        <button type="button" id="blueprint-footer-btn" class="footer-action-btn mono" aria-pressed="false" title="Alternar plano técnico Blueprint">Blueprint: OFF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Dossier Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges mono" id="modal-badges"></div>
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Cerrar detalle del proyecto">
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Secciones del proyecto">
+        <button type="button" class="modal-tab active" data-mtab="overview" role="tab" aria-selected="true">Resumen y Reto</button>
+        <button type="button" class="modal-tab" data-mtab="architecture" role="tab" aria-selected="false">Arquitectura</button>
+        <button type="button" class="modal-tab" data-mtab="contribution" role="tab" aria-selected="false">Mi Aportación</button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-stack mono" id="modal-stack"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette" class="modal-backdrop cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-label" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg class="icon-sm accent-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <label id="cmd-palette-label" for="cmd-input" class="sr-only">Buscar sección, proyecto o acción</label>
+        <input id="cmd-input" type="text" class="cmd-input" placeholder="Ir a sección, abrir proyecto o ejecutar acción..." autocomplete="off" spellcheck="false">
+        <button type="button" id="cmd-close" class="kbd-hint mono" aria-label="Cerrar paleta de comandos">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Resultados de comandos">
+        <!-- Renderizado dinámico desde app.js -->
+      </div>
+      <div class="cmd-footer mono">
+        <span>Navegar: ↑ / ↓</span>
+        <span>Ejecutar: Enter</span>
+        <span>Cerrar: Esc</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
